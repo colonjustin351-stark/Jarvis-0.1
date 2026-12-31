@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS</title>
+
+<style>
+body {
+  background: #101820;
+  color: #d5e6ed;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: #79c9e8;
+  letter-spacing: 4px;
+}
+
+#status {
+  color: #70d69a;
+  font-size: 13px;
+}
+
+#chat {
+  height: 60vh;
+  overflow-y: auto;
+  border: 1px solid #426071;
+  padding: 12px;
+  margin: 20px 0;
+  background: #172630;
+}
+
+.message {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #25485b;
+}
+
+.jarvis {
+  background: #263b36;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  background: #172630;
+  color: white;
+  border: 1px solid #426071;
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: #287d9e;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S.</h1>
+<div id="status">INITIALIZING...</div>
+
+<div id="chat"></div>
+
+<input id="input"
+placeholder="Enter your instructions...">
+
+<button id="send">SEND</button>
+
+<script src="jarvis-core.js"></script>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+const status = document.getElementById("status");
+
+function displayMessage(text, sender) {
+  const message = document.createElement("div");
+  message.className = "message " + sender;
+
+  message.textContent =
+    typeof text === "string"
+      ? text
+      : JSON.stringify(text, null, 2);
+
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  displayMessage(text, "user");
+
+  const response = JARVIS.chat(text);
+
+  displayMessage(response, "jarvis");
+
+  input.value = "";
+}
+
+document.getElementById("send")
+  .addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") sendMessage();
+});
+
+if (window.JARVIS) {
+  status.textContent = "CORE ONLINE — VERSION 1.0";
+  displayMessage(
+    "JARVIS systems initialized. How may I assist?",
+    "jarvis"
+  );
+} else {
+  status.textContent = "CORE NOT FOUND";
+}
+</script>
+
+</body>
+</html>
